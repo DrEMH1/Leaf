@@ -1,7 +1,8 @@
 package com.yourapp.pdfreader
 
 import android.app.Application
-import com.tom_roush.pdfbox.android.PDFBoxResourceLoaderimport com.yourapp.pdfreader.di.AppContainer
+import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
+import com.yourapp.pdfreader.di.AppContainer
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
