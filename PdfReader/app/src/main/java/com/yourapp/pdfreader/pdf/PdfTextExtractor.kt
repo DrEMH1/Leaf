@@ -71,7 +71,7 @@ class PageText(val chars: List<CharBox>) {
                 if (i > from && !sameLine(chars[i - 1].rect, chars[i].rect)) append(' ')
                 append(chars[i].char)
             }
-        }.replace(Regex("\s+"), " ").trim()
+        }.replace(Regex("\\s+"), " ").trim()
     }
 }
 
