@@ -22,13 +22,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-/**
- * Mac "hello"-style splash animation that writes "leaf" stroke by stroke
- * on a matte dark canvas matching the app icon, then transitions to the library.
- */
 @Composable
 fun LeafSplashScreen(
     onFinished: () -> Unit
@@ -75,10 +70,7 @@ fun LeafSplashScreen(
             ),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
             val virtualW = 400f
             val virtualH = 170f
             val scale = minOf(size.width * 0.72f / virtualW, size.height * 0.25f / virtualH)
@@ -103,7 +95,6 @@ fun LeafSplashScreen(
                 translate(left = tx, top = ty)
                 scale(scaleX = scale, scaleY = scale, pivot = Offset.Zero)
             }) {
-                // Soft ambient glow behind the handwritten stroke
                 drawPath(
                     path = segment,
                     color = glowColor,
@@ -128,7 +119,6 @@ fun LeafSplashScreen(
                     )
                 }
 
-                // Signature orange spark matching the Leaf app icon
                 if (dotAlpha.value > 0f) {
                     drawCircle(
                         color = accentColor.copy(alpha = accentColor.alpha * 0.25f),
@@ -147,20 +137,17 @@ fun LeafSplashScreen(
 }
 
 private fun buildLeafScriptPath(): Path = Path().apply {
-    // Letter 'l' — graceful tall loop
     moveTo(32f, 116f)
     cubicTo(62f, 108f, 94f, 64f, 96f, 34f)
     cubicTo(97f, 16f, 76f, 14f, 70f, 34f)
     cubicTo(62f, 62f, 60f, 100f, 74f, 116f)
     cubicTo(84f, 126f, 104f, 116f, 118f, 100f)
 
-    // Letter 'e' — flowing eye loop
     cubicTo(140f, 88f, 162f, 72f, 158f, 62f)
     cubicTo(154f, 52f, 128f, 56f, 120f, 78f)
     cubicTo(112f, 100f, 124f, 122f, 148f, 120f)
     cubicTo(164f, 119f, 180f, 106f, 194f, 88f)
 
-    // Letter 'a' — rounded bowl + tail
     cubicTo(208f, 68f, 232f, 58f, 244f, 68f)
     cubicTo(222f, 56f, 192f, 72f, 188f, 96f)
     cubicTo(185f, 114f, 200f, 124f, 218f, 118f)
@@ -168,7 +155,6 @@ private fun buildLeafScriptPath(): Path = Path().apply {
     cubicTo(246f, 98f, 246f, 118f, 260f, 120f)
     cubicTo(274f, 122f, 290f, 106f, 300f, 86f)
 
-    // Letter 'f' — tall ascender and subtle descender
     cubicTo(318f, 58f, 340f, 30f, 338f, 20f)
     cubicTo(336f, 12f, 318f, 18f, 312f, 40f)
     cubicTo(304f, 72f, 302f, 116f, 296f, 146f)
