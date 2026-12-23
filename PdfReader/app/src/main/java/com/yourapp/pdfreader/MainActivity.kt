@@ -21,6 +21,7 @@ import com.yourapp.pdfreader.ui.library.LibraryScreen
 import com.yourapp.pdfreader.ui.library.LibraryViewModel
 import com.yourapp.pdfreader.ui.reader.ReaderScreen
 import com.yourapp.pdfreader.ui.reader.ReaderViewModel
+import com.yourapp.pdfreader.ui.splash.LeafSplashScreen
 import com.yourapp.pdfreader.ui.theme.PdfReaderTheme
 
 class MainActivity : ComponentActivity() {
@@ -37,7 +38,16 @@ class MainActivity : ComponentActivity() {
 
             PdfReaderTheme(darkTheme = effectiveDark) {
                 val nav = rememberNavController()
-                NavHost(navController = nav, startDestination = "library") {
+                NavHost(navController = nav, startDestination = "splash") {
+                    composable("splash") {
+                        LeafSplashScreen(
+                            onFinished = {
+                                nav.navigate("library") {
+                                    popUpTo("splash") { inclusive = true }
+                                }
+                            }
+                        )
+                    }
                     composable("library") {
                         LaunchedEffect(Unit) { readerDarkOverride = null }
                         val vm: LibraryViewModel = viewModel(
